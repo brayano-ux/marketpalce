@@ -1,0 +1,264 @@
+ body {
+      background: linear-gradient(135deg, #dddee4 0%, #dddae0 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Arial', sans-serif;
+    }
+    
+    .conteneur_connexion {
+      padding: 2rem 0;
+    }
+    
+    .carte_formulaire {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    
+    .carte_formulaire:hover {
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+      transform: translateY(-2px);
+    }
+    
+    .entete_carte {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      text-align: center;
+      padding: 2rem 1.5rem 1.5rem;
+      border-bottom: none;
+    }
+    
+    .entete_carte h4 {
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    
+    .champ_saisie {
+      border-radius: 12px;
+      padding: 15px 20px;
+      border: 2px solid #e9ecef;
+      transition: all 0.3s ease;
+      background: rgba(248, 249, 250, 0.8);
+      font-size: 16px;
+    }
+    
+    .champ_saisie:focus {
+      border-color: #667eea;
+      box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.15);
+      background: white;
+      transform: translateY(-1px);
+    }
+    
+    .champ_saisie.is-valid {
+      border-color: #28a745;
+      background: rgba(40, 167, 69, 0.05);
+    }
+    
+    .champ_saisie.is-invalid {
+      border-color: #dc3545;
+      background: rgba(220, 53, 69, 0.05);
+    }
+    
+    .form-label {
+      font-weight: 600;
+      color: #495057;
+      margin-bottom: 0.8rem;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .conteneur_mot_de_passe {
+      position: relative;
+    }
+    
+    .bouton_afficher_mot_de_passe {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      color: #6c757d;
+      transition: color 0.3s ease;
+      z-index: 10;
+    }
+    
+    .bouton_afficher_mot_de_passe:hover {
+      color: #667eea;
+    }
+    
+    .bouton_principal {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border: none;
+      border-radius: 12px;
+      padding: 15px 30px;
+      font-weight: 600;
+      color: white;
+      transition: all 0.3s ease;
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .bouton_principal::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s;
+    }
+    
+    .bouton_principal:hover::before {
+      left: 100%;
+    }
+    
+    .bouton_principal:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+      color: white;
+    }
+    
+    .bouton_principal:disabled {
+      opacity: 0.6;
+      transform: none;
+      cursor: not-allowed;
+    }
+    
+    .bouton_secondaire {
+      background: transparent;
+      border: 2px solid #667eea;
+      border-radius: 12px;
+      padding: 12px 25px;
+      font-weight: 600;
+      color: #667eea;
+      transition: all 0.3s ease;
+      font-size: 14px;
+    }
+    
+    .bouton_secondaire:hover {
+      background: #667eea;
+      color: white;
+      transform: translateY(-1px);
+    }
+    
+    .section_inscription {
+      text-align: center;
+      padding-top: 1.5rem;
+      border-top: 1px solid #e9ecef;
+      margin-top: 1.5rem;
+    }
+    
+    .section_inscription a {
+      color: #667eea;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+    
+    .section_inscription a:hover {
+      color: #5a67d8;
+      text-decoration: underline;
+    }
+    
+    .animation_apparition {
+      animation: apparition 0.6s ease-out;
+    }
+    
+    @keyframes apparition {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .lien_mot_de_passe_oublie {
+      text-align: right;
+      margin-top: 0.5rem;
+    }
+    
+    .lien_mot_de_passe_oublie a {
+      color: #6c757d;
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.3s ease;
+    }
+    
+    .lien_mot_de_passe_oublie a:hover {
+      color: #667eea;
+      text-decoration: underline;
+    }
+    
+    .etape_connexion {
+      display: none;
+    }
+    
+    .etape_connexion.active {
+      display: block;
+    }
+    
+    .indicateur_chargement {
+      display: none;
+      text-align: center;
+      padding: 2rem;
+    }
+    
+    .spinner-border {
+      color: #667eea;
+    }
+    
+    /* Responsive */
+    @media (max-width: 576px) {
+      .conteneur_connexion {
+        padding: 1rem;
+      }
+      
+      .entete_carte {
+        padding: 1.5rem 1rem 1rem;
+      }
+      
+      .carte_formulaire {
+        margin: 0 10px;
+      }
+    }
+    
+    /* Animation de focus pour les labels */
+    .form-floating .form-label {
+      transition: all 0.3s ease;
+    }
+    
+    .text-primary-custom {
+      color: #667eea !important;
+    }
+    
+    /* Effet de pulsation pour les messages d'erreur */
+    .alert {
+      border-radius: 12px;
+      border: none;
+      animation: pulse-in 0.3s ease-out;
+    }
+    
+    @keyframes pulse-in {
+      0% {
+        transform: scale(0.95);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }

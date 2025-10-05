@@ -1,0 +1,213 @@
+
+    body {
+      background: linear-gradient(135deg, #dddee4 0%, #dddae0 100%);
+      min-height: 100vh;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    .conteneur_inscription {
+      margin-top: 50px;
+      margin-bottom: 50px;
+    }
+    
+    .carte_formulaire {
+      border: none;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.95);
+    }
+    
+    .entete_carte {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 15px 15px 0 0;
+      padding: 25px;
+      text-align: center;
+      border: none;
+    }
+    
+    .entete_carte h4 {
+      font-weight: 600;
+      font-size: 1.5rem;
+    }
+    
+    .champ_saisie {
+      border-radius: 10px;
+      border: 2px solid #e9ecef;
+      padding: 12px 15px;
+      transition: all 0.3s ease;
+    }
+    
+    .champ_saisie:focus {
+      border-color: #667eea;
+      box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+    }
+    
+    .bouton_principal {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border: none;
+      border-radius: 10px;
+      padding: 12px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    
+    .bouton_principal:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+    
+    .bouton_secondaire {
+      border: 2px solid #667eea;
+      color: #667eea;
+      background: transparent;
+      border-radius: 10px;
+      padding: 10px 20px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    
+    .bouton_secondaire:hover {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-color: transparent;
+      color: white;
+    }
+    
+    .bouton_afficher_mot_de_passe {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      color: #6c757d;
+    }
+    
+    .conteneur_mot_de_passe {
+      position: relative;
+    }
+    
+    .barre_force_mot_de_passe {
+      height: 5px;
+      background: #e9ecef;
+      border-radius: 5px;
+      margin-top: 5px;
+      overflow: hidden;
+    }
+    
+    .niveau_force_mot_de_passe {
+      height: 100%;
+      border-radius: 5px;
+      transition: all 0.3s ease;
+      width: 0%;
+    }
+    
+    .mot_de_passe_faible { background-color: #dc3545; }
+    .mot_de_passe_moyen { background-color: #fd7e14; }
+    .mot_de_passe_fort { background-color: #28a745; }
+    
+    .section_connexion {
+      text-align: center;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid #e9ecef;
+    }
+    
+    .section_connexion a {
+      color: #667eea;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    
+    .section_connexion a:hover {
+      text-decoration: underline;
+    }
+    
+    .etape_verification {
+      display: none;
+    }
+    
+    .conteneur_champs_code {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 20px 0;
+    }
+    
+    .champ_chiffre_code {
+      width: 50px;
+      height: 50px;
+      text-align: center;
+      border: 2px solid #e9ecef;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    
+    .champ_chiffre_code:focus {
+      border-color: #667eea;
+      outline: none;
+    }
+    
+    .affichage_minuteur {
+      text-align: center;
+      color: #6c757d;
+      margin: 15px 0;
+    }
+    
+    .affichage_minuteur.code_expire {
+      color: #dc3545;
+    }
+    
+    .animation_apparition {
+      animation: apparitionDouce 0.5s ease-in;
+    }
+    
+    @keyframes apparitionDouce {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .indicateur_etapes {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    
+    .cercle_etape {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 10px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+    
+    .cercle_etape.etape_active {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+    
+    .cercle_etape.etape_terminee {
+      background: #28a745;
+      color: white;
+    }
+    
+    .cercle_etape.etape_inactive {
+      background: #e9ecef;
+      color: #6c757d;
+    }
+    
+    .ligne_connexion_etapes {
+      width: 40px;
+      height: 2px;
+      background: #e9ecef;
+      transition: all 0.3s ease;
+    }
+    
+    .ligne_connexion_etapes.ligne_terminee {
+      background: #28a745;
+    }

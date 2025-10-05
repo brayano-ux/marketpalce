@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+ <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script></head>
+    <link rel="stylesheet" href="src/css/acceuil.css">
+    <link rel="stylesheet" href="src/css/marcher.css">
+    <style>
+        :root {
+            --bg-color: white;
+            --text-color: #333;
+            --card-bg: white;
+            --border-color: #e2e8f0;
+            --header-bg: white;
+            --footer-bg: #2c3e50fb;
+        }
+
+[theme="dark"]  {
+           --bg-color: #1a1a1a;
+            --text-color: #e5e5e5;
+            --card-bg: #2d2d2d;
+            --border-color: #444;
+            --header-bg: #2d2d2d;
+            --footer-bg: #1a1a1a;
+        }
+
+         .entete {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, 
+                Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            font-size: 25px;
+            font-weight: bold;
+            color: rgb(255, 84, 4);
+            position: relative; 
+            left: -10%;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            box-sizing: border-box;
+            padding: 0;
+            margin: 0;
+            height: 100%;
+            width: 100%;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .titre {
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            padding: 10px;
+            gap: 20px;
+            opacity: 1;
+            z-index: 999;
+            background-color: var(--header-bg);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            position: fixed;
+            top: 0px;
+            width: 100%;
+            left: 0px;
+            transition: background-color 0.3s ease;
+        }
+
+        button {
+            border: none;
+            background: transparent;
+            font-size: 17px;
+            margin: 20px;
+            color: rgba(0, 0, 0, 0.699);
+            cursor: pointer;
+        }
+
+[theme="dark"] button{
+        color: rgba(255, 255, 255, 0.7);
+        }
+
+        .autre {
+            justify-content: space-around;
+            display: flex;
+            align-items: center;
+            position: relative;
+            left: -10%;
+        }
+
+        .categorie {
+            position: relative;
+            left: 20%;
+            display: flex;
+            align-items: center;
+        }
+        .menu-hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .menu-hamburger div {
+            width: 25px;
+            height: 3px;
+            background-color: rgb(255, 84, 4);
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        .menu-hamburger.ouvert div:nth-child(1) {
+            transform: rotate(-45deg) translate(-5px, 6px);
+        }
+        .menu-hamburger.ouvert div:nth-child(2) {
+            opacity: 0;
+        }
+        .menu-hamburger.ouvert div:nth-child(3) {
+            transform: rotate(45deg) translate(-5px, -6px);
+        }
+
+        .mode {
+            background: transparent;
+            border: 2px solid rgb(255, 84, 4);
+            color: rgb(255, 84, 4);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            margin: 0 10px;
+        }
+
+        .mode:hover {
+            background: rgb(255, 84, 4);
+            color: white;
+            transform: scale(1.04);
+            transform: translateY(3px);
+        }
+
+        @media (min-width: 769px) {
+            .ceux {
+                display: flex;
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .entete {
+                position: relative;
+                left: 0%;
+                font-size: 16px;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .ceux {
+                display: none;
+                opacity: 0;
+                position: fixed;
+                top: 57px;
+                left: 0%;
+                width: 50%;
+                height: calc(50vh - 70px);
+                background-color: var(--header-bg);
+                flex-direction: column;
+                justify-content: flex-start;
+                padding-top: 50px;
+                z-index: 998;
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+                transition: background-color 0.3s ease;
+            }
+            .entete{
+                position: relative;
+                left: -15%!important;
+                font-size: 18px!important;
+            }
+            .ceux.menu-ouvert {
+                display: flex !important;
+                opacity: 1 !important;
+            }
+            .ceux.menu-ouvert button {
+                width: 80%;
+                max-width: 250px;
+                padding: 10px;
+                border: none;
+                margin: 10px ;
+                font-size: 17px;
+                color: var(--text-color);
+                background-color: transparent;
+                border-radius: 10px;
+            }
+            .notification{
+                margin: 4px;
+                gap: 40px;
+            }
+            .tit{
+                font-size: 30px;
+                padding: 10px;
+            }
+            .text{
+                top: -30px;
+                width: 80%!important;
+                position: relative;
+                border-radius: 15px!important;
+                left: 10px !important;
+            }
+#commence{
+    font-size: 18px!important;
+    width: 80%!important;
+}
+.ligne{
+    position: relative;
+    left: -30%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center
+;
+}
+.h2{
+padding: 10px;
+}
+.tect{
+    height: 1000px;
+}
+/* #span{
+    padding: 2px;
+} */
+
+.client{
+    position: relative;
+    top: -30px;
+    display: flex;
+    flex-wrap: wrap;
+    text-align: center;
+    padding: 30px;
+    ;
+}
+            .ceux.menu-ouvert button:hover {
+                background-color: #ffe8e0;
+                color: rgb(255, 84, 4);
+            }
+                        .menu-hamburger {
+                display: flex;
+                font-size: 10px!important;
+                color:blue !important;
+            }
+                        .autre {
+                justify-content: space-between;
+                left: 0;
+                width: 100%;
+                padding: 0 20px;
+            }
+.entete{
+    position: relative;
+    left: -80px;
+}
+            .categorie {
+                position: relative !important;
+                left:-100px!important;
+            }
+            .menu-hamburger{
+                position: relative;
+                left: -15px;
+                font-size: 5px!important;
+            }
+        }
+      
+    .text {
+        position: relative;
+        left: 30%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, lavender, #ffe4b5);
+      color: rgb(255, 84, 4);
+      font-size: 1.2rem;
+      font-weight: bold;
+      width: 30%;
+      padding: 15px 25px;
+      border-radius: 30px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      text-align: center;
+      animation: bouge 1.2s ease-in-out;
+      cursor: default;
+    }
+
+    .text i {
+      font-size: 1.5rem;
+      color: goldenrod;
+      animation: bounce 1.5s infinite;
+    }
+
+    @keyframes bouge {
+      from {opacity: 0; transform: translateY(-20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0);}
+      50% { transform: translateY(-5px);}
+    }
+
+    .milieu {
+      text-align: center;
+      background-color: #ffe4b5;
+      height: 800px;
+      background: var(--bg-color);
+      transition: background-color 0.3s ease;
+    }
+
+    [theme="dark"] .milieu {
+        background: var(--bg-color);
+    }
+
+    h1{
+        font-size: 75px;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, 
+        Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        font-weight: bold;
+        text-align: center;
+        color: var(--text-color);
+    }
+    #commence{
+        background-color: rgb(255, 84, 4);
+         position: relative;
+        left: 30%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+color: white;
+      font-size: 1.2rem;
+      font-weight: bold;
+      width: 25%;
+      height: 60px;
+      padding: 15px 25px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      text-align: center;
+      animation: bouge 1.2s ease-in-out;
+      cursor: default;
+
+    }
+    #commence:hover{
+        transform: translateY(-4px);
+        transition: 1s ease-in-out;
+        transform: scale(1.1);
+    }
+    .ligne{
+        display: flex;
+        align-items: center;
+    }
+    #span{
+        position: relative;left: 30%;
+        font-size: 17px;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
+         Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+         font-weight: bold;
+         color: var(--text-color);
+         text-decoration: none;
+    }
+    p{
+        font-size: 18px;
+        font-weight: 500;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+         Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+         color: rgba(0, 0, 0, 0.644);
+    }
+
+    [theme="dark"] p {
+        color: rgba(255, 255, 255, 0.7);
+    }
+
+    .h2{
+        color:rgb(255, 84, 4) ;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, 
+        Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        font-weight: bold;
+        font-size: 25px;
+    }
+    .p{
+        font-size: 17px;
+        font-weight: bold;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+         Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    }
+    .client{
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+    }
+    .creator{
+        display: flex;
+        flex-wrap: wrap;
+        text-align: center;
+        padding: 30px;
+        font-size: 30px;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+         Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+         font-weight: bold;
+    }
+    .solution{
+        text-align: center;
+    }
+.precreator{
+    background: var(--card-bg);
+    border-radius: 20px;
+          box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+          width: 300px;
+          padding: 50px;
+          justify-content: center;
+          align-items: center;
+          text-align: center;
+margin: 10px;
+transition: background-color 0.3s ease;
+}
+.creator{
+    display: flex;
+    justify-content: space-around;
+}
+.co-template{
+    background:transparent;
+    border-radius: 20px;
+          width: 300px;
+          padding: 50px;
+          justify-content: center;
+          align-items: center;
+          text-align: center;
+margin: 10px; 
+}
+.dessous{
+    text-align: center;
+}
+.marche{
+    background-color: #f7f2ea;
+    padding: 20px;
+}
+
+[data-theme="dark"] .marche {
+    background-color: #2a2a2a;
+}
+
+.steps {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin: 40px auto;
+  background-color: #f7f2ea52;
+  width: 100%;
+  padding: 20px;
+}
+
+[theme="dark"] .steps {
+    background-color: #333;
+}
+
+.co-template {
+  text-align: center;
+  padding: 20px;
+  border-radius: 15px;
+  width: 500px;
+}
+
+.co-template .i1 {
+  width: 45px;
+  height: 45px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(255, 84, 4);
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  border-radius: 50%;
+  margin-bottom: 15px;
+}
+
+.co-template h2 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: var(--text-color);
+}
+
+.co-template p {
+  font-size: 15px;
+  color: var(--text-color);
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .steps {
+    flex-direction: column;
+    align-items: center;
+  }
+  .co-template {
+    width: 100%;
+    max-width: 350px;
+  }
+}
+.ma{
+    text-align: center;
+    padding: 20px;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+     Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+     font-weight: bold;
+}
+
+        .contenu-principal {
+            padding: 50px 20px;
+            text-align: center;
+            min-height: 80vh;
+        }
+
+        .pied-page {
+            background-color: var(--footer-bg);
+            color: white;
+            font-size: 18px;
+            padding: 50px 0 0 0;
+            margin-top: auto;
+            transition: background-color 0.3s ease;
+        }
+
+        .conteneur-footer {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .contenu-footer {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .section-footer {
+            text-align: left;
+        }
+
+        .titre-section {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #3498db;
+        }
+
+        .liste-liens {
+            list-style: none;
+        }
+
+        .liste-liens li {
+            margin-bottom: 12px;
+        }
+
+        .lien-footer {
+            color: #bdc3c7;
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s ease;
+        }
+
+        .lien-footer:hover {
+            color: #3498db;
+        }
+
+        .info-contact {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 16px;
+            color: #bdc3c7;
+        }
+
+        .info-contact i {
+            margin-right: 10px;
+            color: #3498db;
+            width: 20px;
+        }
+
+        .reseaux-sociaux {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .bouton-reseau {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background-color: #34495e;
+            border-radius: 50%;
+            color: white;
+            font-size: 18px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .bouton-reseau:hover {
+            background-color: #3498db;
+            transform: translateY(-3px);
+        }
+
+        .formulaire-newsletter {
+            margin-top: 20px;
+        }
+
+        .champ-email {
+            width: 100%;
+            max-width: 300px;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .bouton-newsletter {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .bouton-newsletter:hover {
+            background-color: #2980b9;
+        }
+
+        .bas-footer {
+            border-top: 1px solid #34495e;
+            padding: 25px 0;
+            text-align: center;
+            background-color: #1a252f;
+        }
+
+        [theme="dark"] .bas-footer {
+            background-color: #0f0f0f;
+        }
+
+        .texte-copyright {
+            color: #95a5a6;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .liens-legaux {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .lien-legal {
+            color: #95a5a6;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .lien-legal:hover {
+            color: #3498db;
+        }
+
+        @media (max-width: 768px) {
+            .contenu-footer {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+.milieu{
+    width: 100%;
+    min-height: 100vh;
+}
+            .section-footer {
+                text-align: center;
+            }
+
+            .reseaux-sociaux {
+                justify-content: center;
+            }
+
+            .liens-legaux {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .categorie{
+                position: relative;
+                left: 0px!important;
+            }
+            .entete{
+                position: relative;
+                left: -10px !important;
+            }
+            .container{
+                max-width: 90%;
+                width: 100%;
+                padding: 0px 15px;
+                margin:  0 auto;
+                box-sizing: border-box;
+            }
+
+            .champ-email {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .pied-page {
+                padding: 30px 0 0 0;
+            }
+
+            .conteneur-footer {
+                padding: 0 15px;
+            }
+
+            .titre-section {
+                font-size: 18px;
+            }
+
+            .lien-footer {
+                font-size: 15px;
+            }
+        }
+        .h5{
+            padding: 10px;
+        }
+     .precreator h1 i {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 100px;
+  height: 100px;
+  font-size: 40px;
+  border-radius: 50%;
+  color: white;
+  background: linear-gradient(135deg, #ff7e5f, #feb47b);
+  transition: transform 0.3s, background 0.3s;
+  margin-bottom: 15px;
+}
+.precreator:hover{
+transform: translateY(-2px);
+transform: scale(1.1);
+transition: 0.3s ease-in-out;
+}
+        .ia {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+
+        #robot {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+            font-size: 22px;
+            padding: 16px;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 8px 32px rgba(59, 130, 246, 0.3);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 3px solid white;
+        }
+
+        #robot:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(59, 130, 246, 0.4);
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+        }
+
+        @keyframes pulse {
+            0%, 100% { 
+                transform: scale(1);
+                box-shadow: 0 8px 32px rgba(59, 130, 246, 0.3);
+            }
+            50% { 
+                transform: scale(1.02);
+                box-shadow: 0 10px 36px rgba(59, 130, 246, 0.4);
+            }
+        }
+
+        #div {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            z-index: 999;
+        }
+
+        .chatbot {
+            background: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(255, 255, 255, 0.05);
+            width: 380px;
+            max-height: 580px;
+            overflow: hidden;
+            transform: scale(0);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: slideIn 0.5s ease forwards;
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color);
+        }
+
+        @keyframes slideIn {
+            to { 
+                transform: scale(1) translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .debut {
+            background: linear-gradient(135deg, var(--card-bg) 0%, var(--card-bg) 100%);
+            color: var(--text-color);
+            padding: 24px 24px 20px 24px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .debut h2 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-color);
+            line-height: 1.4;
+        }
+
+        .debut::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            border-radius: 2px;
+        }
+
+        .milieu {
+            padding: 24px;
+            background: var(--card-bg);
+        }
+
+        .conversation {
+            max-height: 280px;
+            overflow-y: auto;
+            height: 300px;
+            margin-bottom: 20px;
+            padding: 16px;
+            background: var(--bg-color);
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            scrollbar-width: thin;
+            scrollbar-color: #cbd5e1 transparent;
+        }
+
+        .conversation::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .conversation::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .conversation::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+
+        .conversation::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        .message-user {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: white;
+            padding: 12px 16px;
+            border-radius: 20px 20px 6px 20px;
+            margin: 12px 0;
+            margin-left: 40px;
+            font-size: 14px;
+            font-weight: 500;
+            box-shadow: 0 2px 12px rgba(59, 130, 246, 0.25);
+            position: relative;
+            animation: messageSlideIn 0.3s ease;
+        }
+
+        .message-bot {
+            background: linear-gradient(135deg, var(--card-bg), var(--card-bg));
+            color: var(--text-color);
+            padding: 12px 16px;
+            border-radius: 20px 20px 20px 6px;
+            margin: 12px 0;
+            margin-right: 40px;
+            font-size: 14px;
+            font-weight: 400;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            position: relative;
+            animation: messageSlideIn 0.3s ease;
+        }
+
+        @keyframes messageSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .input-zone {
+            display: flex;
+            gap: 12px;
+            position: relative;
+            align-items: center;
+        }
+
+        #question {
+            flex: 1;
+            padding: 14px 18px;
+            border: 2px solid var(--border-color);
+            border-radius: 25px;
+            outline: none;
+            font-size: 14px;
+            font-weight: 400;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: var(--card-bg);
+            color: var(--text-color);
+        }
+
+        #question:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+            background: var(--card-bg);
+        }
+
+        #question::placeholder {
+            color: #94a3b8;
+            font-weight: 400;
+        }
+
+        #envoyer {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 16px rgba(59, 130, 246, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        #envoyer:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+        }
+
+        #envoyer:active {
+            transform: translateY(0);
+        }
+
+        .fermer {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+            border: 1px solid #cbd5e1;
+            color: #64748b;
+            font-size: 18px;
+            cursor: pointer;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-weight: 400;
+        }
+
+        .fermer:hover {
+            background: linear-gradient(135deg, #fee2e2, #fecaca);
+            color: #dc2626;
+            border-color: #fca5a5;
+            transform: scale(1.05);
+        }
+        .envoie{
+            background-color: lavender;
+            border-radius: 20px;
+            padding: 15px;
+            position: relative;
+            bottom: 10px;
+            font-size: 17px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 
+            Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            font-weight: bold;
+            text-align: center;
+        }
+        .envoie:hover{
+            transform: scale(1.05);
+            background: rgba(0, 0, 255, 0.568);
+            border: 2px solid white;
+        }
+        .essai{
+justify-content: baseline;        }
+[theme="dark"] .h2{
+    color: white;
+}
+
+    </style>
+</head>
+{% block content %}
+<div class="container">
+<header>
+    <div class="titre">
+        <div class="autre">
+             <div class="menu-hamburger" onclick="hamburger()">
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+            <blockquote  style="color: blue;" class="entete">
+                <i class="fas fa-envelope" ></i> 
+                <span data-lang-en="Creator Market">Creator market</span>
+            </blockquote>
+            <div class="ceux" id="ceux">
+                <button id="acceuil" onclick="window.location.href='acceuil.html'" class="acceuil">
+                    <i class="fas fa-envelope"></i> 
+                    <span data-lang-en="Home">Acceuil</span>
+                </button>
+                <button onclick="window.location.href='marcher.html'" class="marcher">
+                    <i class="fas fa-search"></i> 
+                    <span data-lang-en="Market Place">Market Place</span>
+                </button>
+                <button onclick="window.location.href='templates.html'" class="marcher">
+                    <i class="fas fa-crown"></i> 
+                    <span data-lang-en="Create">Créer</span>
+                </button>
+                <button class="marcher">
+                    <i class="fas fa-user"></i> 
+                    <span data-lang-en="Dashboard">Dashboard</span>
+                </button>
+            </div>
+
+            <div id="categorie" class="categorie">
+                <button id="notification" class="notification">
+                    <i class="fas fa-bell"></i>
+                </button>
+                <button id="langue" class="notification">
+                    <i class="fas fa-globe"></i> 
+                    <span data-lang-en="EN">FR</span>
+                </button>
+                <button id="lemode" onclick="lumiositer()" class="mode" title="Mode sombre">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="milieu">
+    <div class="tect" style="position:relative;top: 150px;">
+        <div class="text"> 
+            <i class="fas fa-crown"></i> 
+            <span data-lang-en="#1 African Creators Market">#1 Market place Createurs afrique</span>
+        </div>
+        <div class="essai">
+        <h1 class="tit" style="padding: 10px;">
+            <span data-lang-en="Create your Mini-Shop in 10 minutes">
+                Crer votre <font color="rgb(255, 84, 4)"> Mini-Boutique <br></font>en 10 minutes
+            </span>
+        </h1>
+        <p data-lang-en="The smart platform that allows any African creator, merchant or entrepreneur to launch their business online. QR Code, WhatsApp, Mobile Money - everything is included!">
+            La plateforme intelligente qui permet 
+           <br> à tout créateur, commerçant <br> ou entrepreneur africain de lancer son business en ligne. QR Code, WhatsApp, Mobile Money - tout est <br> inclus!
+        </p>
+        </div>
+        <div class="ligne">
+            <button id="commence" onclick="window.location.href='templates.html'" data-lang-en="Start for free">
+                Commencer gratuitement <i class="fas fa-arrow-right"></i>
+            </button>
+            <a id="span" href="#" data-lang-en="Watch a Demo (2 min)">
+                <i class="fas fa-video"></i> Voir une Demo (2 min)
+            </a>
+        </div>
+        <br>
+        <div class="client">
+            <div>
+                <h2 class="h2" data-lang-en="10K +">10K +</h2> 
+                <p class="p" data-lang-en="Active Creators">Createurs actifs</p>
+            </div>
+            <div>
+                <h2 class="h2" data-lang-en="5000K +">5000K +</h2> 
+                <p class="p" data-lang-en="Orders Processed">Commandes Traiter</p>
+            </div>
+            <div>
+                <h2 class="h2" data-lang-en="50M +">50M +</h2> 
+                <p class="p" data-lang-en="FCFA Generated">FCFA generer</p>
+            </div>
+            <div>
+                <h2 class="h2" data-lang-en="95%">95%</h2>
+                <p class="p" data-lang-en="Customer Satisfaction">satisfactions clients</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section>
+    <div>
+        <h2 class="creator" data-lang-en="Why Choose Creator Market?">Pourqoui Choisir Creator Market ?</h2>
+        <p class="solution" data-lang-en="A complete solution designed for the African ecosystem with all the tools you need to succeed.">
+            Une solution complète pensée pour l'écosystème africain avec tous les outils dont vous <br> avez besoin pour réussir.
+        </p>
+    </div>
+</section>
+
+<div class="creator">
+    <div class="precreator">
+        <h1><i class="fa-solid fa-qrcode"></i></h1>
+        <h5 class="h5" data-lang-en="Instant QR Code">QR Code Instantané</h5>
+        <p data-lang-en="Automatic generation of QR code and link for easy sharing">
+            Génération automatique de QR code  et de lien pour <br> partage facile
+        </p>
+    </div>
+    <div class="precreator">
+        <h1><i class="fa-brands fa-whatsapp"></i></h1>
+        <h5 class="h5" data-lang-en="Integrated WhatsApp">WhatsApp Intégré</h5>
+        <p data-lang-en="Direct communication with your customers via WhatsApp">
+            Communication directe avec vos clients via <br> WhatsApp
+        </p>
+    </div>
+    <div class="precreator">
+        <h1><i class="fa-solid fa-mobile-screen-button"></i></h1>
+        <h5 class="h5" data-lang-en="Mobile Payments">Paiements Mobiles</h5>
+        <p data-lang-en="Mobile Money, Orange Money, MTN MoMo integrated">
+            Mobile Money, Orange Money, MTN MoMo <br> intégrés
+        </p>
+    </div>
+    <div class="precreator">
+        <h1><i class="fa-solid fa-mobile-screen-button"></i></h1>
+        <h5 class="h5" data-lang-en="Mobile First">Mobile First</h5>
+        <p data-lang-en="Optimized for Africa and mobile usage">Optimisé pour l'Afrique et l'usage mobile</p>
+    </div>
+    <div class="precreator">
+        <h1><i class="fa-solid fa-gear"></i></h1>
+        <h5 class="h5" data-lang-en="Setup in 10 minutes">Setup en 10min</h5>
+        <p data-lang-en="Create your store in just a few minutes">Créez votre boutique en quelques minutes <br> seulement</p>
+    </div>
+    <div class="precreator">
+        <h1><i class="fa-solid fa-chart-line"></i></h1>
+        <h5 class="h5" data-lang-en="Advanced Analytics">Analytics Avancées</h5>
+        <p data-lang-en="Get insights and track your store performance">
+            Obtenez des insights et suivez les performances <br> de votre boutique
+        </p>
+    </div>
+</div>
+<section>
+    <div class="ia" id="ia">
+        <i  id="robot" class="fas fa-robot"></i>
+    </div>
+    <!-- zone de question -->
+    <div id="div"></div>
+</section>
+
+<div class="steps" style="margin: 20px;">
+    <div class="ma">
+        <h4 style="text-align: center; font-size: 30px;" data-lang-en="How it works?">Comment ça marche?</h4>
+        <p data-lang-en="3 simple steps to launch your business">3 étapes simples pour lancer votre business</p>
+    </div>
+    <div class="co-template">
+        <h4 class="i1">1</h4>
+        <h2 data-lang-en="Choose a template">Choisissez un template</h2>  
+        <p data-lang-en="Restaurant, beauty salon, shop, services... More than 20 templates available.">
+            Restaurant, salon de beauté, boutique, services...<br>Plus de 20 templates disponibles.
+        </p>
+    </div>
+    <div class="co-template">
+        <h4 class="i1">2</h4>
+        <h2 data-lang-en="Customize">Personnalisez</h2>  
+        <p data-lang-en="Add your images, colors, and texts in just a few clicks.">
+            Ajoutez vos images, vos couleurs et vos textes<br>en quelques clics.
+        </p>
+    </div>
+    <div class="co-template">
+        <h4 class="i1">3</h4>
+        <h2 data-lang-en="Publish">Publiez</h2>  
+        <p data-lang-en="Put your shop online and instantly share your link or QR Code.">
+            Mettez en ligne votre boutique et partagez<br>instantanément votre lien ou QR Code.
+        </p>
+    </div>
+    <div class="co-template">
+        <h4 class="i1">4</h4>
+        <h2 data-lang-en="Collect Payments">Encaissez</h2>  
+        <p data-lang-en="Receive your payments via Mobile Money, WhatsApp or online.">
+            Recevez vos paiements via Mobile Money,<br>WhatsApp ou directement en ligne.
+        </p>
+    </div>
+</div>
+<section class="frequente">
+    <div class="questions">
+<ul class="ul" onclick="verifier()"><h4>Est ce que creator market est gratuite?</h4>
+<li class="li"> Oui pour un debut creator market est completement gratuite <br> et mis a la dispositon de tous</li>
+</ul>
+<ul class="ul" onclick="verifier()"><h4>Est ce que creator market est gratuite?</h4>
+<li class="li"> Oui pour un debut creator market est completement gratuite <br> et mis a la dispositon de tous</li>
+</ul>
+    </div>
+</section>
+<style>
+    .frequente{
+        align-items: center;
+        text-align: center;
+        background-color:white;
+        box-shadow:  0px 3px 10px rgba(1, 2, 0,1);
+        height: 200px;
+        padding: 50px;
+    }
+    ul{
+        font-size: 20px;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
+         Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+         font-weight: 500;
+         background-color: rgba(0, 0, 255, 0.767);
+         padding: 8px;
+         cursor: pointer;
+         border-radius: 50px;
+    }
+    li{
+        display: none;
+    }
+    .questions{
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        flex-wrap: wrap;
+    }
+</style>
+
+<footer class="pied-page">
+    <div class="conteneur-footer">
+        <div class="contenu-footer">
+            <div class="section-footer">
+                <h3 class="titre-section" data-lang-en="Contact">Contact</h3>
+                <div class="info-contact">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span data-lang-en="Nyalla Kambo, Douala">Nyalla Kambo, Douala</span>
+                </div>
+                <div class="info-contact">
+                    <i class="fas fa-phone"></i>
+                    <span data-lang-en="+237 657 30 06 44">+237 657 30 06 44</span>
+                </div>
+                <div class="info-contact">
+                    <i class="fas fa-envelope"></i>
+                    <span data-lang-en="ulrichbrayan492@gmail.com">ulrichbrayan492@gmail.com</span>
+                </div>
+
+                <div class="reseaux-sociaux">
+                    <a href="#" class="bouton-reseau" id="facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="bouton-reseau" id="twitter">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="#" class="bouton-reseau" id="instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+
+                <div class="formulaire-newsletter">
+                    <input type="email" class="champ-email" placeholder="Votre email pour la newsletter" data-lang-en="Your email for the newsletter">
+                    <button class="bouton-newsletter" onclick="inscrireNewsletter()" data-lang-en="Subscribe">S'inscrire</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="bas-footer">
+        <div class="conteneur-footer">
+            <p class="texte-copyright" data-lang-en="© 2025 Creator Market. All rights reserved.">
+                © 2025 Creator Market. Tous droits réservés.
+            </p>
+            <div class="liens-legaux">
+                <a href="#" class="lien-legal" id="confidentialite" data-lang-en="Privacy">Confidentialité</a>
+                <a href="#" class="lien-legal" id="conditions" data-lang-en="Terms of Use">Conditions d'utilisation</a>
+            </div>
+        </div>
+    </div>
+</footer>
+</div>
+{% endblock%}
+    <script> 
+        //function ia
+  let chatbotId = 0;
+  let currentLang = 'fr';
+  let isDarkMode = false;
+        
+        const responses = {
+            fr: {
+                "bonjour": "Bonjour ! Comment puis-je vous aider aujourd'hui ?",
+                "comment ca fonctionne":"Choisissez un template Restaurant, salon de beauté, boutique, services...Plus de 20 templates disponibles.Personnalisez Ajoutez vos images, vos couleurs et vos textesen quelques clics.Publiez Mettez en ligne votre boutique et partagezinstantanément votre lien ou QR Code.Encaissez Recevez vos paiements via Mobile Money,WhatsApp ou directement en ligne.",
+                "comment tu vas ":"Bien et toi veuillez m'exuser poser moi de vrai question",
+                "ok":"D'accord merci et a ientot",
+                "aide moi":"A quel niveau vouriez quon vous aide?",
+                "hello": "Bonjour ! Comment puis-je vous aider ?",
+                "aide": "Je suis là pour répondre à vos questions sur Creator Market. Que souhaitez-vous savoir ?",
+                "contact": "Vous pouvez nous contacter au +237 657 30 06 44 ou par email à ulrichbrayan492@gmail.com",
+                "prix": "Creator Market est gratuit pour commencer ! Consultez nos plans ou contactez-nous pour plus d'infos.",
+                "service": "Nous offrons la création de mini-boutiques, QR codes, intégration WhatsApp et Mobile Money.",
+                "template": "Nous avons plus de 20 templates : restaurants, salons, boutiques, services et bien plus !",
+                "paiement": "Mobile Money, Orange Money, MTN MoMo sont tous intégrés dans nos solutions.",
+                "merci": "Je vous en prie ! N'hésitez pas si vous avez d'autres questions.",
+                "au revoir": "Au revoir ! J'espère avoir pu vous aider. À bientôt !"
+            },
+            en: {
+                "hello": "Hello! How can I help you today?",
+                "bonjour": "Hello! How can I help you today?",
+                "help": "I'm here to answer your questions about Creator Market. What would you like to know?",
+                "contact": "You can contact us at +237 657 30 06 44 or by email at ulrichbrayan492@gmail.com",
+                "price": "Creator Market is free to start! Check our plans or contact us for more info.",
+                "service": "We offer mini-shop creation, QR codes, WhatsApp and Mobile Money integration.",
+                "template": "We have over 20 templates: restaurants, salons, shops, services and much more!",
+                "payment": "Mobile Money, Orange Money, MTN MoMo are all integrated in our solutions.",
+                "thank": "You're welcome! Don't hesitate if you have other questions.",
+                "goodbye": "Goodbye! I hope I could help you. See you soon!"
+            }
+        };
+//question
+
+        function Response(Message) {
+            const message = Message.toLowerCase();
+            const currentResponses = responses[currentLang];
+            
+            for (let cle in currentResponses) {
+                if (message.includes(cle)) {
+                    return currentResponses[cle];
+                }
+            }
+            
+            return currentLang === 'fr' 
+                ? "Je ne suis pas sûr de comprendre. Veuillez contacter le 657300644. Pouvez-vous reformuler votre question ? Vous pouvez me demander des informations sur nos services, nos tarifs, ou comment nous contacter."
+                : "I'm not sure I understand. Can you rephrase your question? You can ask me about our services, prices, or how to contact us.";
+        }
+
+        // Gestion du mode sombre
+        function lumiositer() {
+            isDarkMode = !isDarkMode;
+            const body = document.body;
+            const mode = document.getElementById('lemode');
+            
+            if (isDarkMode) {
+                body.setAttribute('theme', 'dark');
+                mode.innerHTML = '<i class="fas fa-sun"></i>';
+                mode.title = currentLang === 'fr' ? 'Mode clair' : 'Light mode';
+            } else {
+                body.removeAttribute('theme');
+                mode.innerHTML = '<i class="fas fa-moon"></i>';
+                mode.title = currentLang === 'fr' ? 'Mode sombre' : 'Dark mode';
+            }
+        }
+
+
+        document.getElementById('robot').addEventListener('click', function() {
+            const zone = document.getElementById('div');
+                        if (zone.children.length > 0) {
+                zone.innerHTML = ''; 
+                return;
+            }
+            
+            chatbotId++;
+            const div = document.createElement('div');
+            div.className = 'chatbot';
+            div.setAttribute('id', 'chatbot-' + chatbotId);
+            
+            div.innerHTML = `
+                <div class="debut">
+                    <button class="fermer" onclick="fermerChatbot()">×</button>
+                    <h3 data-lang-en="Do you have questions about the site?">Avez-vous des questions concernant le site?</h3>
+                </div>
+                <div class="milieu">
+                    <p data-lang-en="Hello I am your personal assistant. Ask me questions about the site">Bonjour je suis votre<br> assistant personnel<br>
+                          Posez-moi des questions sur le site</p>
+                    <div class="conversation" id="conversation-${chatbotId}">
+                        <!-- Les messages apparaîtront ici -->
+                    </div>
+                    <div class="input-zone">
+                        <input type="text" placeholder="Posez votre question..." id="question-${chatbotId}" data-lang-en="Ask your question...">
+                        <button  class="envoie" id="envoyer-${chatbotId}">Envoyer</button>
+                    </div>
+                </div>
+            `;
+            
+            zone.appendChild(div);
+            
+            modifierlangue();
+            
+            const questionInput = document.getElementById(`question-${chatbotId}`);
+            const envoyerBtn = document.getElementById(`envoyer-${chatbotId}`);
+            const conversation = document.getElementById(`conversation-${chatbotId}`);
+            
+            function envoyerMessage() {
+                const message = questionInput.value.trim();
+                if (message) {
+                    const userMsg = document.createElement('div');
+                    userMsg.className = 'message-user';
+                    userMsg.textContent = message;
+                    conversation.appendChild(userMsg);
+                    setTimeout(() => {
+                        const botMsg = document.createElement('div');
+                        botMsg.className = 'message-bot';
+                        botMsg.textContent = Response(message);
+                        conversation.appendChild(botMsg);
+                        conversation.scrollTop = conversation.scrollHeight;
+                    }, 1000);
+                    
+                    questionInput.value = '';
+                    conversation.scrollTop = conversation.scrollHeight;
+                }
+            }
+            
+            envoyerBtn.addEventListener('click', envoyerMessage);
+            
+            questionInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    envoyerMessage();
+                }
+            });
+                        questionInput.focus();
+        });
+
+        function fermerChatbot() {
+            document.getElementById('div').innerHTML = '';
+        }
+
+        // Gestion des langues
+        const btnLangue = document.getElementById('langue');
+        function Language() {
+            currentLang = currentLang === 'fr' ? 'en' : 'fr';
+                 modifierlangue();
+        }
+
+        function modifierlangue() {
+            const elements = document.querySelectorAll('[data-lang-en]');
+
+            elements.forEach(el => {
+                const frText = el.textContent || el.placeholder;
+                const enText = el.getAttribute('data-lang-en');
+                
+                if (!el.getAttribute('data-lang-fr')) {
+                    el.setAttribute('data-lang-fr', frText);
+                }
+                
+                if (currentLang === 'en') {
+                    if (el.tagName === 'INPUT') {
+                        el.placeholder = enText;
+                    } else {
+                        el.textContent = enText;
+                    }
+                } else {
+                    const originalFr = el.getAttribute('data-lang-fr');
+                    if (el.tagName === 'INPUT') {
+                        el.placeholder = originalFr;
+                    } else {
+                        el.textContent = originalFr;
+                    }
+                }
+            });
+
+            btnLangue.innerHTML = `<i class="fas fa-globe"></i> <span>${currentLang.toUpperCase()}</span>`;
+            
+           
+        }
+
+        btnLangue.addEventListener('click', Language);
+
+
+        function inscrireNewsletter() {
+            const email = document.querySelector('.champ-email').value;
+            if (email) {
+                const message = currentLang === 'fr' 
+                    ? 'Merci ! Vous êtes inscrit à notre newsletter avec : ' + email
+                    : 'Thank you! You are subscribed to our newsletter with: ' + email;
+                alert(message);
+                document.querySelector('.champ-email').value = '';
+            } else {
+                const message = currentLang === 'fr' 
+                    ? 'Veuillez saisir votre email'
+                    : 'Please enter your email';
+                alert(message);
+            }
+        }
+
+        // Effet hover sur les réseaux sociaux
+        document.querySelectorAll('.bouton-reseau').forEach(bouton => {
+            bouton.addEventListener('click', function(e) {
+                e.preventDefault();
+                const reseau = this.id;
+                const message = currentLang === 'fr' 
+                    ? 'Redirection vers ' + reseau
+                    : 'Redirecting to ' + reseau;
+                alert(message);
+            });
+        });
+ 
+        function hamburger() {
+            const hamburger = document.querySelector('.menu-hamburger');
+            const menu = document.querySelector('.ceux');
+            hamburger.classList.toggle('ouvert');
+            menu.classList.toggle('menu-ouvert');
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            loadDarkMode();
+            Language();
+        });
+
+        // Fermer le menu mobile en cliquant à l'extérieur
+        document.addEventListener('click', function(e) {
+            const menu = document.querySelector('.ceux');
+            const hamburger = document.querySelector('.menu-hamburger');
+            
+            if (!menu.contains(e.target) && !hamburger.contains(e.target)) {
+                menu.classList.remove('menu-ouvert');
+                hamburger.classList.remove('ouvert');
+            }
+        });
+          div=document.getElementById('div');
+        document.addEventListener('click',function(e){
+            if(!div.contains(e.target))
+            div.classList.remove('div');
+        });
+
+</script>
+</body>
+</html>

@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inscription - Creator Market</title>
+  <!-- Bootstrap -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<style>
+  
+    body {
+      background: linear-gradient(135deg, #dddee4 0%, #dddae0 100%);
+      min-height: 100vh;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    .conteneur_inscription {
+      margin-top: 50px;
+      margin-bottom: 50px;
+    }
+    
+    .carte_formulaire {
+      border: none;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.95);
+    }
+    
+    .entete_carte {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 15px 15px 0 0;
+      padding: 25px;
+      text-align: center;
+      border: none;
+    }
+    
+    .entete_carte h4 {
+      font-weight: 600;
+      font-size: 1.5rem;
+    }
+    
+    .champ_saisie {
+      border-radius: 10px;
+      border: 2px solid #e9ecef;
+      padding: 12px 15px;
+      transition: all 0.3s ease;
+    }
+    
+    .champ_saisie:focus {
+      border-color: #667eea;
+      box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+    }
+    
+    .bouton_principal {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border: none;
+      border-radius: 10px;
+      padding: 12px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    
+    .bouton_principal:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+    
+    .bouton_secondaire {
+      border: 2px solid #667eea;
+      color: #667eea;
+      background: transparent;
+      border-radius: 10px;
+      padding: 10px 20px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    
+    .bouton_secondaire:hover {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-color: transparent;
+      color: white;
+    }
+    
+    .bouton_afficher_mot_de_passe {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      color: #6c757d;
+    }
+    
+    .conteneur_mot_de_passe {
+      position: relative;
+    }
+    
+    .barre_force_mot_de_passe {
+      height: 5px;
+      background: #e9ecef;
+      border-radius: 5px;
+      margin-top: 5px;
+      overflow: hidden;
+    }
+    
+    .niveau_force_mot_de_passe {
+      height: 100%;
+      border-radius: 5px;
+      transition: all 0.3s ease;
+      width: 0%;
+    }
+    
+    .mot_de_passe_faible { background-color: #dc3545; }
+    .mot_de_passe_moyen { background-color: #fd7e14; }
+    .mot_de_passe_fort { background-color: #28a745; }
+    
+    .section_connexion {
+      text-align: center;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid #e9ecef;
+    }
+    
+    .section_connexion a {
+      color: #667eea;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    
+    .section_connexion a:hover {
+      text-decoration: underline;
+    }
+    
+    .etape_verification {
+      display: none;
+    }
+    
+    .conteneur_champs_code {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 20px 0;
+    }
+    
+    .champ_chiffre_code {
+      width: 50px;
+      height: 50px;
+      text-align: center;
+      border: 2px solid #e9ecef;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    
+    .champ_chiffre_code:focus {
+      border-color: #667eea;
+      outline: none;
+    }
+    
+    .affichage_minuteur {
+      text-align: center;
+      color: #6c757d;
+      margin: 15px 0;
+    }
+    
+    .affichage_minuteur.code_expire {
+      color: #dc3545;
+    }
+    
+    .animation_apparition {
+      animation: apparitionDouce 0.5s ease-in;
+    }
+    
+    @keyframes apparitionDouce {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .indicateur_etapes {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    
+    .cercle_etape {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 10px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+    
+    .cercle_etape.etape_active {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+    
+    .cercle_etape.etape_terminee {
+      background: #28a745;
+      color: white;
+    }
+    
+    .cercle_etape.etape_inactive {
+      background: #e9ecef;
+      color: #6c757d;
+    }
+    
+    .ligne_connexion_etapes {
+      width: 40px;
+      height: 2px;
+      background: #e9ecef;
+      transition: all 0.3s ease;
+    }
+    
+    .ligne_connexion_etapes.ligne_terminee {
+      background: #28a745;
+    }
+</style>
+<link rel="stylesheet" href="src/css/inscription.css">
+<body>
+  <div class="container conteneur_inscription">
+    <div class="row justify-content-center">
+      <div class="col-md-6 col-lg-5">
+        <div class="card carte_formulaire">
+          <div class="card-header entete_carte">
+            <div class="indicateur_etapes">
+              <div class="cercle_etape etape_active" id="etape_numero_1">1</div>
+              <div class="ligne_connexion_etapes" id="ligne_etape_1_vers_2"></div>
+              <div class="cercle_etape etape_inactive" id="etape_numero_2">2</div>
+              <div class="ligne_connexion_etapes" id="ligne_etape_2_vers_3"></div>
+              <div class="cercle_etape etape_inactive" id="etape_numero_3">✓</div>
+            </div>
+            <h4 class="mb-0" id="titre_principal_formulaire">
+              <i class="fas fa-user-plus me-2"></i>
+              Créer un compte
+            </h4>
+            <p class="mb-0 mt-2 opacity-75" id="sous_titre_formulaire">Rejoignez Creator Market</p>
+          </div>
+          
+          <div class="card-body p-4">
+            <!-- Étape 1: Saisie des informations personnelles -->
+            <div id="formulaire_inscription_etape_1" class="etape_inscription">
+              <form id="formulaire_creation_compte" method="post" novalidate>
+                <div class="mb-3">
+                  <label for="nom_utilisateur" class="form-label">
+                    <i class="fas fa-user me-2"></i>Nom d'utilisateur
+                  </label>
+                  <input 
+                    type="text" 
+                    class="form-control champ_saisie" 
+                    id="nom_utilisateur" 
+                    placeholder="Entrez votre nom d'utilisateur"
+                    required
+                    minlength="3"
+                    maxlength="30"
+                  >
+                  <div class="invalid-feedback">
+                    Le nom d'utilisateur doit contenir entre 3 et 30 caractères.
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="adresse_email" class="form-label">
+                    <i class="fas fa-envelope me-2"></i>Adresse e-mail
+                  </label>
+                  <input 
+                  name="email"
+                    type="email" 
+                    class="form-control champ_saisie" 
+                    id="adresse_email" 
+                    placeholder="nom@exemple.com"
+                    required
+                  >
+                  <div class="invalid-feedback">
+                    Veuillez entrer une adresse e-mail valide.
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="mot_de_passe_principal" class="form-label">
+                    <i class="fas fa-lock me-2"></i>Mot de passe
+                  </label>
+                  <div class="conteneur_mot_de_passe">
+                    <input 
+                      type="password" 
+                      class="form-control champ_saisie" 
+                      id="mot_de_passe_principal" 
+                      placeholder="Entrez votre mot de passe"
+                      required
+                      minlength="8"
+                    >
+                    <i class="fas fa-eye bouton_afficher_mot_de_passe" id="bouton_voir_mot_de_passe_1"></i>
+                  </div>
+                  <div class="barre_force_mot_de_passe">
+                    <div class="niveau_force_mot_de_passe" id="indicateur_force_mot_de_passe"></div>
+                  </div>
+                  <small class="text-muted" id="texte_force_mot_de_passe">
+                    Le mot de passe doit contenir au moins 8 caractères
+                  </small>
+                  <div class="invalid-feedback">
+                    Le mot de passe doit contenir au moins 8 caractères.
+                  </div>
+                </div>
+
+                <div class="mb-4">
+                  <label for="confirmation_mot_de_passe" class="form-label">
+                    <i class="fas fa-lock me-2"></i>Confirmer le mot de passe
+                  </label>
+                  <div class="conteneur_mot_de_passe">
+                    <input 
+                      type="password" 
+                      class="form-control champ_saisie" 
+                      id="confirmation_mot_de_passe" 
+                      placeholder="Confirmez votre mot de passe"
+                      required
+                    >
+                    <i class="fas fa-eye bouton_afficher_mot_de_passe" id="bouton_voir_mot_de_passe_2"></i>
+                  </div>
+                  <div class="invalid-feedback">
+                    Les mots de passe ne correspondent pas.
+                  </div>
+                </div>
+
+                <button type="submit" class="btn bouton_principal w-100" id="bouton_envoyer_code_validation">
+                  <i class="fas fa-paper-plane me-2"></i>
+                  Envoyer le code de validation
+                </button>
+              </form>
+            </div>
+            <div id="formulaire_verification_code_email" class="etape_verification">
+              <div class="text-center mb-4">
+                <i class="fas fa-envelope-open-text fa-3x text-primary mb-3"></i>
+                <h5>Vérifiez votre boîte email</h5>
+                <p class="text-muted">
+                  Un code de validation à 6 chiffres a été envoyé à<br>
+                  <strong id="affichage_adresse_email_utilisateur"></strong>
+                </p>
+              </div>
+
+              <form id="formulaire_validation_code_email">
+                <label class="form-label text-center d-block">Code de validation</label>
+                <div class="conteneur_champs_code">
+                  <input type="text" class="champ_chiffre_code" maxlength="1" id="chiffre_code_1">
+                  <input type="text" class="champ_chiffre_code" maxlength="1" id="chiffre_code_2">
+                  <input type="text" class="champ_chiffre_code" maxlength="1" id="chiffre_code_3">
+                  <input type="text" class="champ_chiffre_code" maxlength="1" id="chiffre_code_4">
+                  <input type="text" class="champ_chiffre_code" maxlength="1" id="chiffre_code_5">
+                  <input type="text" class="champ_chiffre_code" maxlength="1" id="chiffre_code_6">
+                </div>
+
+                <div class="affichage_minuteur" id="minuteur_expiration_code">
+                  Code expire dans: <span id="temps_restant_code">05:00</span>
+                </div>
+
+                <button type="submit" class="btn bouton_principal w-100 mb-3" id="bouton_verifier_code_email">
+                  <i class="fas fa-check-circle me-2"></i>
+                  Vérifier le code
+                </button>
+
+                <button type="button" class="btn bouton_secondaire w-100" id="bouton_renvoyer_code_email" disabled>
+                  <i class="fas fa-redo me-2"></i>
+                  Renvoyer le code
+                </button>
+              </form>
+
+              <div class="text-center mt-3">
+                <small class="text-muted">
+                  Vous n'avez pas reçu le code ? Vérifiez votre dossier spam ou 
+                  <a href="#" id="lien_changer_adresse_email">changez d'adresse email</a>
+                </small>
+              </div>
+            </div>
+
+            <!-- Étape 3: Confirmation de création du compte -->
+            <div id="page_confirmation_inscription_reussie" class="etape_verification text-center">
+              <div class="animation_apparition">
+                <i class="fas fa-check-circle fa-4x text-success mb-3"></i>
+                <h4 class="text-success mb-3">Compte créé avec succès !</h4>
+                <p class="text-muted mb-4">
+                  Félicitations <strong id="nom_utilisateur_bienvenue"></strong> ! <br>
+                  Votre compte Creator Market est maintenant activé.
+                </p>
+                <button class="btn bouton_principal" id="bouton_continuer_vers_tableau_de_bord">
+                  <i class="fas fa-arrow-right me-2"></i>
+                  Continuer vers le tableau de bord
+                </button>
+              </div>
+            </div>
+
+            <div id="zone_messages_utilisateur" class="mt-3"></div>
+
+            <div class="section_connexion" id="section_lien_connexion_existant">
+              <p class="mb-0">Vous avez déjà un compte ? 
+                <a href="#" id="lien_page_connexion_existante">Se connecter</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- jQuery -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <!-- Bootstrap JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    $(document).ready(function() {
+      // Variables pour stocker les informations de l'utilisateur
+     let informations_utilisateur_en_creation = {};
+     let  code_validation_email_genere = '';
+      let minuteur_expiration_code_validation = null;
+      let secondes_restantes_avant_expiration = 300; // 5 minutes en secondes
+      
+      // Fonction pour générer un code de validation aléatoire à 6 chiffres
+      function generer_nouveau_code_validation() {
+        return Math.floor(100000 + Math.random() * 900000).toString();
+      }
+      
+      // Fonction pour mettre à jour l'indicateur visuel des étapes
+      function mettre_a_jour_indicateur_etapes(numero_etape_active) {
+        $('.cercle_etape').removeClass('etape_active etape_terminee').addClass('etape_inactive');
+        $('.ligne_connexion_etapes').removeClass('ligne_terminee');
+        
+        for (let numero_etape = 1; numero_etape <= numero_etape_active; numero_etape++) {
+          if (numero_etape < numero_etape_active) {
+            $(`#etape_numero_${numero_etape}`).removeClass('etape_inactive').addClass('etape_terminee');
+            if (numero_etape < 3) {
+              $(`#ligne_etape_${numero_etape}_vers_${numero_etape + 1}`).addClass('ligne_terminee');
+            }
+          } else {
+            $(`#etape_numero_${numero_etape}`).removeClass('etape_inactive').addClass('etape_active');
+          }
+        }
+      }
+      
+      // Fonction pour afficher une étape spécifique du formulaire
+      function afficher_etape_formulaire(nom_etape_a_afficher) {
+        $('.etape_inscription, .etape_verification').hide();
+        $(`#${nom_etape_a_afficher}`).show().addClass('animation_apparition');
+        
+        switch(nom_etape_a_afficher) {
+          case 'formulaire_inscription_etape_1':
+            mettre_a_jour_indicateur_etapes(1);
+            $('#titre_principal_formulaire').html('<i class="fas fa-user-plus me-2"></i>Créer un compte');
+            $('#sous_titre_formulaire').text('Rejoignez Creator Market');
+            $('#section_lien_connexion_existant').show();
+            break;
+          case 'formulaire_verification_code_email':
+            mettre_a_jour_indicateur_etapes(2);
+            $('#titre_principal_formulaire').html('<i class="fas fa-shield-alt me-2"></i>Validation Email');
+            $('#sous_titre_formulaire').text('Sécurisez votre compte');
+            $('#section_lien_connexion_existant').hide();
+            break;
+          case 'page_confirmation_inscription_reussie':
+            mettre_a_jour_indicateur_etapes(3);
+            $('#titre_principal_formulaire').html('<i class="fas fa-check-circle me-2"></i>Bienvenue !');
+            $('#sous_titre_formulaire').text('Compte activé avec succès');
+            $('#section_lien_connexion_existant').hide();
+            break;
+        }
+      }
+      
+      // Fonction pour démarrer le minuteur de 5 minutes
+      function demarrer_minuteur_expiration_code() {
+        secondes_restantes_avant_expiration = 300; // Reset à 5 minutes
+       $('#bouton_renvoyer_code_email').prop('disabled', true);
+$('#bouton_renvoyer_code_email').css('cursor','not-allowed');
+
+        minuteur_expiration_code_validation = setInterval(() => {
+          secondes_restantes_avant_expiration--;
+          const minutes_restantes = Math.floor(secondes_restantes_avant_expiration / 60);
+          const secondes_affichage = secondes_restantes_avant_expiration % 60;
+          $('#temps_restant_code').text(`${minutes_restantes.toString().padStart(2, '0')}:${secondes_affichage.toString().padStart(2, '0')}`);
+          
+          if (secondes_restantes_avant_expiration <= 0) {
+            clearInterval(minuteur_expiration_code_validation);
+            $('#minuteur_expiration_code').addClass('code_expire').html('<i class="fas fa-exclamation-triangle me-2"></i>Code expiré');
+            $('#bouton_renvoyer_code_email').prop('disabled', false);
+            $('#bouton_verifier_code_email').prop('disabled', true);
+            $('#bouton_verifier_code_email').css('cursor','not-allowed');
+          }
+        }, 1000);
+      }
+      
+      // Simulation d'envoi d'email de validation
+      function simuler_envoi_email_validation(adresse_email_destinataire, code_a_envoyer, nom_utilisateur_destinataire) {
+        console.log(`📧 EMAIL ENVOYÉ À: ${adresse_email_destinataire}`);
+        console.log(`📧 CODE DE VALIDATION: ${code_a_envoyer}`);
+        console.log(`📧 UTILISATEUR: ${nom_utilisateur_destinataire}`);
+        
+        // Modèle d'email qui serait envoyé en production
+        const contenu_email_validation = `
+        Bonjour ${nom_utilisateur_destinataire},
+        
+        Bienvenue sur Creator Market !
+        
+        Votre code de validation est: ${code_a_envoyer}
+        
+        Ce code expire dans 5 minutes.
+        
+        Si vous n'avez pas créé ce compte, ignorez cet email.
+        
+        Cordialement,
+        L'équipe Creator Market
+        `;
+        
+        // En production réelle, vous utiliseriez quelque chose comme :
+        /*
+        $.ajax({
+          url: '/api/envoyer-email-validation/',
+          method: 'POST',
+          data: {
+            email: adresse_email_destinataire,
+            code: code_a_envoyer,
+            nom_utilisateur: nom_utilisateur_destinataire
+          },
+          success: function() {
+            console.log('Email de validation envoyé avec succès');
+          }
+        });
+        */
+        
+        return true;
+      }
+      
+      // Fonction pour activer/désactiver la visibilité des mots de passe
+      function configurer_bouton_affichage_mot_de_passe(id_champ_mot_de_passe, id_bouton_affichage) {
+        $(id_bouton_affichage).on('click', function() {
+          const champ_mot_de_passe = $(id_champ_mot_de_passe);
+          const type_actuel_champ = champ_mot_de_passe.attr('type') === 'password' ? 'text' : 'password';
+          champ_mot_de_passe.attr('type', type_actuel_champ);
+          $(this).toggleClass('fa-eye fa-eye-slash');
+        });
+      }
+
+      // Configuration des boutons d'affichage des mots de passe
+      configurer_bouton_affichage_mot_de_passe('#mot_de_passe_principal', '#bouton_voir_mot_de_passe_1');
+      configurer_bouton_affichage_mot_de_passe('#confirmation_mot_de_passe', '#bouton_voir_mot_de_passe_2');
+
+      // Fonction pour vérifier la force du mot de passe
+      function verifier_force_mot_de_passe(mot_de_passe_a_tester) {
+        let niveau_force_mot_de_passe = 0;
+        let texte_description_force = '';
+        
+        // Critères de validation du mot de passe
+        if (mot_de_passe_a_tester.length >= 8) niveau_force_mot_de_passe++;
+        if (mot_de_passe_a_tester.match(/[a-z]+/)) niveau_force_mot_de_passe++; // minuscules
+        if (mot_de_passe_a_tester.match(/[A-Z]+/)) niveau_force_mot_de_passe++; // majuscules
+        if (mot_de_passe_a_tester.match(/[0-9]+/)) niveau_force_mot_de_passe++; // chiffres
+        if (mot_de_passe_a_tester.match(/[^a-zA-Z0-9]+/)) niveau_force_mot_de_passe++; // caractères spéciaux
+
+        const barre_indication_force = $('#indicateur_force_mot_de_passe');
+        
+        switch(niveau_force_mot_de_passe) {
+          case 0:
+          case 1:
+            barre_indication_force.css('width', '20%').removeClass().addClass('niveau_force_mot_de_passe mot_de_passe_faible');
+            texte_description_force = 'Très faible';
+            break;
+          case 2:
+            barre_indication_force.css('width', '40%').removeClass().addClass('niveau_force_mot_de_passe mot_de_passe_faible');
+            texte_description_force = 'Faible';
+            break;
+          case 3:
+            barre_indication_force.css('width', '60%').removeClass().addClass('niveau_force_mot_de_passe mot_de_passe_moyen');
+            texte_description_force = 'Moyen';
+            break;
+          case 4:
+            barre_indication_force.css('width', '80%').removeClass().addClass('niveau_force_mot_de_passe mot_de_passe_fort');
+            texte_description_force = 'Fort';
+            break;
+          case 5:
+            barre_indication_force.css('width', '100%').removeClass().addClass('niveau_force_mot_de_passe mot_de_passe_fort');
+            texte_description_force = 'Très fort';
+            break;
+        }
+        
+        $('#texte_force_mot_de_passe').text(`Force du mot de passe: ${texte_description_force}`);
+        return niveau_force_mot_de_passe >= 3; // Mot de passe acceptable si force >= 3
+      }
+
+      // Vérification en temps réel de la force du mot de passe
+      $('#mot_de_passe_principal').on('input', function() {
+        verifier_force_mot_de_passe($(this).val());
+      });
+
+      // Fonction pour valider un champ et afficher le feedback visuel
+      function valider_champ_et_afficher_feedback(champ_a_valider, est_valide, message_erreur_personnalise = '') {
+        if (est_valide) {
+          champ_a_valider.removeClass('is-invalid').addClass('is-valid');
+        } else {
+          champ_a_valider.removeClass('is-valid').addClass('is-invalid');
+          if (message_erreur_personnalise) {
+            champ_a_valider.siblings('.invalid-feedback').text(message_erreur_personnalise);
+          }
+        }
+        return est_valide;
+      }
+
+      // Validation du nom d'utilisateur en temps réel
+      $('#nom_utilisateur').on('blur', function() {
+        const nom_utilisateur_saisi = $(this).val().trim();
+        const nom_utilisateur_est_valide = nom_utilisateur_saisi.length >= 3 && nom_utilisateur_saisi.length <= 30 && /^[a-zA-Z0-9_]+$/.test(nom_utilisateur_saisi);
+        valider_champ_et_afficher_feedback($(this), nom_utilisateur_est_valide, 'Le nom d\'utilisateur doit contenir 3-30 caractères (lettres, chiffres, _)');
+      });
+
+      // Validation de l'email en temps réel
+      $('#adresse_email').on('blur', function() {
+        const email_saisi = $(this).val().trim();
+        const format_email_valide = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        const email_est_valide = format_email_valide.test(email_saisi);
+        valider_champ_et_afficher_feedback($(this), email_est_valide);
+      });
+
+      // Validation de la confirmation du mot de passe en temps réel
+      $('#confirmation_mot_de_passe').on('input', function() {
+        const mot_de_passe_principal = $('#mot_de_passe_principal').val();
+        const mot_de_passe_confirmation = $(this).val();
+        const mots_de_passe_identiques = mot_de_passe_principal === mot_de_passe_confirmation && mot_de_passe_principal.length > 0;
+        valider_champ_et_afficher_feedback($(this), mots_de_passe_identiques);
+      });
+
+      // Gestion de la navigation automatique entre les champs de code
+      $('.champ_chiffre_code').on('input', function() {
+        const chiffre_saisi = $(this).val();
+        if (chiffre_saisi && !isNaN(chiffre_saisi)) {
+          $(this).next('.champ_chiffre_code').focus();
+        }
+      });
+
+      // Gestion de la navigation arrière avec la touche Backspace
+      $('.champ_chiffre_code').on('keydown', function(evenement_clavier) {
+        if (evenement_clavier.key === 'Backspace' && !$(this).val()) {
+          $(this).prev('.champ_chiffre_code').focus();
+        }
+      });
+
+      // Soumission du formulaire d'inscription (Étape 1)
+      $("#formulaire_creation_compte").on("submit", function(evenement_soumission) {
+        evenement_soumission.preventDefault();
+        
+        const bouton_soumission = $('#bouton_envoyer_code_validation');
+        const texte_original_bouton = bouton_soumission.html();
+        
+        // Récupération des valeurs saisies par l'utilisateur
+        const nom_utilisateur_saisi = $("#nom_utilisateur").val().trim();
+        const adresse_email_saisie = $("#adresse_email").val().trim();
+        const mot_de_passe_saisi = $("#mot_de_passe_principal").val();
+        const confirmation_mot_de_passe_saisie = $("#confirmation_mot_de_passe").val();
+        
+        // Variables de validation globale
+        let formulaire_est_entierement_valide = true;
+        
+        // Validation complète du nom d'utilisateur
+        if (!nom_utilisateur_saisi || nom_utilisateur_saisi.length < 3 || nom_utilisateur_saisi.length > 30) {
+          valider_champ_et_afficher_feedback($("#nom_utilisateur"), false);
+          formulaire_est_entierement_valide = false;
+        }
+        
+        // Validation complète de l'adresse email
+        if (!adresse_email_saisie || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(adresse_email_saisie)) {
+          valider_champ_et_afficher_feedback($("#adresse_email"), false);
+          formulaire_est_entierement_valide = false;
+        }
+        
+        // Validation complète du mot de passe
+        if (!mot_de_passe_saisi || mot_de_passe_saisi.length < 8) {
+          valider_champ_et_afficher_feedback($("#mot_de_passe_principal"), false);
+          formulaire_est_entierement_valide = false;
+        }
+        
+        // Validation de la correspondance des mots de passe
+        if (mot_de_passe_saisi !== confirmation_mot_de_passe_saisie) {
+          valider_champ_et_afficher_feedback($("#confirmation_mot_de_passe"), false);
+          formulaire_est_entierement_valide = false;
+        }
+        
+        // Vérification de la force du mot de passe
+        if (!verifier_force_mot_de_passe(mot_de_passe_saisi)) {
+          $("#zone_messages_utilisateur").html('<div class="alert alert-warning"><i class="fas fa-exclamation-triangle me-2"></i>Votre mot de passe n\'est pas assez sécurisé. Utilisez des majuscules, minuscules, chiffres et caractères spéciaux.</div>');
+          return;
+        }
+        
+        // Arrêt si le formulaire contient des erreurs
+        if (!formulaire_est_entierement_valide) {
+          $("#zone_messages_utilisateur").html('<div class="alert alert-danger"><i class="fas fa-times-circle me-2"></i>Veuillez corriger toutes les erreurs dans le formulaire avant de continuer.</div>');
+          return;
+        }
+        
+        // Animation du bouton pendant le traitement
+        bouton_soumission.html('<i class="fas fa-spinner fa-spin me-2"></i>Envoi du code en cours...');
+        bouton_soumission.prop('disabled', true);
+        
+        // Sauvegarde des informations utilisateur en mémoire
+        informations_utilisateur_en_creation = { 
+          nom_utilisateur: nom_utilisateur_saisi, 
+          adresse_email: adresse_email_saisie, 
+          mot_de_passe: mot_de_passe_saisi 
+        };
+        code_validation_email_genere = generer_nouveau_code_validation();
+        
+        // Simulation de l'envoi d'email avec délai réaliste
+        setTimeout(() => {
+          if (simuler_envoi_email_validation(adresse_email_saisie, code_validation_email_genere, nom_utilisateur_saisi)) {
+            $('#affichage_adresse_email_utilisateur').text(adresse_email_saisie);
+            afficher_etape_formulaire('formulaire_verification_code_email');
+            demarrer_minuteur_expiration_code();
+            $("#zone_messages_utilisateur").html('<div class="alert alert-success"><i class="fas fa-paper-plane me-2"></i>Code de validation envoyé ! Consultez votre boîte email (et le dossier spam).</div>');
+          } else {
+            $("#zone_messages_utilisateur").html('<div class="alert alert-danger"><i class="fas fa-times-circle me-2"></i>Erreur technique lors de l\'envoi de l\'email. Veuillez réessayer.</div>');
+          }
+          
+          // Restauration du bouton à son état initial
+          bouton_soumission.html(texte_original_bouton);
+          bouton_soumission.prop('disabled', false);
+        }, 2500); // Délai de 2.5 secondes pour simulation réaliste
+      });
+
+      // Soumission du formulaire de vérification du code (Étape 2)
+      $("#formulaire_validation_code_email").on("submit", function(evenement_soumission_code) {
+        evenement_soumission_code.preventDefault();
+        
+        // Récupération du code saisi par l'utilisateur
+        const code_saisi_par_utilisateur = $('.champ_chiffre_code').map(function() {
+          return $(this).val();
+        }).get().join('');
+        
+        // Vérification que tous les chiffres sont saisis
+        if (code_saisi_par_utilisateur.length !== 6) {
+          $("#zone_messages_utilisateur").html('<div class="alert alert-warning"><i class="fas fa-exclamation-triangle me-2"></i>Veuillez saisir les 6 chiffres du code de validation.</div>');
+          return;
+        }
+        
+        const bouton_verification_code = $('#bouton_verifier_code_email');
+        bouton_verification_code.html('<i class="fas fa-spinner fa-spin me-2"></i>Vérification en cours...');
+        bouton_verification_code.prop('disabled', true);
+        
+        // Simulation de la vérification du code avec délai
+        setTimeout(() => {
+          if (code_saisi_par_utilisateur === code_validation_email_genere) {
+            // Code correct - arrêt du minuteur et passage à l'étape suivante
+            clearInterval(minuteur_expiration_code_validation);
+            $('#nom_utilisateur_bienvenue').text(informations_utilisateur_en_creation.nom_utilisateur);
+            afficher_etape_formulaire('page_confirmation_inscription_reussie');
+            $("#zone_messages_utilisateur").html('<div class="alert alert-success"><i class="fas fa-check-circle me-2"></i>Email validé avec succès ! Votre compte est maintenant actif.</div>');
+            
+            // Ici, en production, vous créeriez réellement le compte dans la base de données
+            console.log('✅ COMPTE UTILISATEUR CRÉÉ AVEC SUCCÈS:', informations_utilisateur_en_creation);
+            
+          } else {
+            // Code incorrect - permettre une nouvelle tentative
+            $("#zone_messages_utilisateur").html('<div class="alert alert-danger"><i class="fas fa-times-circle me-2"></i>Code de validation incorrect. Vérifiez votre email et réessayez.</div>');
+            $('.champ_chiffre_code').val('').first().focus(); // Vider les champs et refocus
+          }
+          
+          // Restauration du bouton de vérification
+          bouton_verification_code.html('<i class="fas fa-check-circle me-2"></i>Vérifier le code');
+          bouton_verification_code.prop('disabled', false);
+        }, 1800); // Délai de 1.8 secondes pour simulation
+      });
+
+      // Bouton pour renvoyer un nouveau code de validation
+      $('#bouton_renvoyer_code_email').on('click', function() {
+        // Génération d'un nouveau code et réenvoi
+        code_validation_email_genere = generer_nouveau_code_validation();
+        simuler_envoi_email_validation(
+          informations_utilisateur_en_creation.adresse_email, 
+          code_validation_email_genere, 
+          informations_utilisateur_en_creation.nom_utilisateur
+        );
+        demarrer_minuteur_expiration_code();
+        $('#minuteur_expiration_code').removeClass('code_expire');
+        $('#bouton_verifier_code_email').prop('disabled', false);
+        $("#zone_messages_utilisateur").html('<div class="alert alert-info"><i class="fas fa-paper-plane me-2"></i>Nouveau code de validation envoyé ! Consultez votre email.</div>');
+      });
+
+      // Lien pour changer d'adresse email
+      $('#lien_changer_adresse_email').on('click', function(evenement_clic) {
+        evenement_clic.preventDefault();
+        afficher_etape_formulaire('formulaire_inscription_etape_1');
+        $('#adresse_email').focus().select(); // Focus et sélection du champ email
+      });
+
+      // Bouton pour continuer vers le tableau de bord après inscription réussie
+      $('#bouton_continuer_vers_tableau_de_bord').on('click', function() {
+        $("#zone_messages_utilisateur").html('<div class="alert alert-info"><i class="fas fa-arrow-right me-2"></i>Redirection vers votre tableau de bord personnel...</div>');
+        
+         window.location.href = 'acceuil.html';
+                setTimeout(() => {
+          console.log('🚀 REDIRECTION VERS LE TABLEAU DE BORD');
+        }, 2000);
+      });
+
+      // Lien vers la page de connexion pour utilisateurs existants
+      $('#lien_page_connexion_existante').on('click', function(evenement_clic) {
+        evenement_clic.preventDefault();
+        $("#zone_messages_utilisateur").html('<div class="alert alert-info"><i class="fas fa-sign-in-alt me-2"></i>Redirection vers la page de connexion...</div>');
+        
+         window.location.href = 'connexion.html';
+        
+        setTimeout(() => {
+          console.log('🔐 REDIRECTION VERS LA PAGE DE CONNEXION');
+        }, 3000);
+      });
+
+      // Effets visuels supplémentaires pour améliorer l'expérience utilisateur
+      $('.champ_saisie').on('focus', function() {
+        $(this).parent().find('label').addClass('text-primary');
+      }).on('blur', function() {
+        $(this).parent().find('label').removeClass('text-primary');
+      });
+      $('#nom_utilisateur').focus();
+    });
+  </script>
+</body>
+</html>
+
+      

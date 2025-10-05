@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Templates Adaptés au Cameroun</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="src/css/templates.css">
+  <style>
+    
+
+   :root {
+            --primary: #2563eb;
+            --secondary: #7c3aed;
+            --accent: #f59e0b;
+            --success: #10b981;
+            --danger: #ef4444;
+            --dark: #1f2937;
+            --light: #f8fafc;
+            --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* Header avec animation */
+        .header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            background: var(--gradient);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="40" r="3" fill="rgba(255,255,255,0.1)"/><circle cx="40" cy="80" r="1" fill="rgba(255,255,255,0.1)"/></svg>');
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Navigation par étapes améliorée */
+        .progress-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            background: white;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .progress-steps {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .step {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .step-circle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .step-circle.active {
+            background: var(--success);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .step-circle.inactive {
+            background: white;
+            color: var(--dark);
+            border: 3px solid #e5e7eb;
+        }
+
+        .step-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--dark);
+            text-align: center;
+        }
+
+        .step-connector {
+            width: 80px;
+            height: 3px;
+            background: var(--success);
+            border-radius: 2px;
+        }
+
+        /* Bouton retour moderne */
+        .back-button {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--dark);
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .back-button:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+            background: white;
+        }
+
+        /* Section templates */
+        .templates-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 60px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 20px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #6b7280;
+            margin-bottom: 50px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .templates-grid {
+            width: 80%;
+            position: relative;left: 10%;
+            display: flex;
+            flex-wrap: wrap;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .template-card {
+            background: white;
+            width: 100%;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            position: relative;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .template-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .template-image {
+            height: 120px;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .template-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+        }
+
+        .template-card:hover .template-image::before {
+            transform: translateX(100%);
+        }
+
+        .template-image.restaurant { background: linear-gradient(135deg, #ff6b6b, #ee5a24); }
+        .template-image.beauty { background: linear-gradient(135deg, #7c3aed, #a855f7); }
+        .template-image.fashion { background: linear-gradient(135deg, #f59e0b, #d97706); }
+        .template-image.electronics { background: linear-gradient(135deg, #10b981, #059669); }
+
+        .template-content {
+            padding: 30px;
+        }
+
+        .template-category {
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .template-content h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 12px;
+        }
+
+        .template-content p {
+            color: #6b7280;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .template-button {
+            width: 100%;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .template-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .template-button .icon {
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .template-button:hover .icon {
+            transform: translateX(5px);
+        }
+
+        /* Badges de popularité */
+        .popular-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--accent);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+        }
+
+        /* Statistiques */
+        .template-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .stat {
+            text-align: center;
+            flex: 1;
+        }
+
+        .stat-number {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: #6b7280;
+            margin-top: 2px;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .header p {
+                font-size: 1rem;
+            }
+
+            .progress-steps {
+                gap: 10px;
+            }
+
+            .step-circle {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+
+            .step-connector {
+                width: 40px;
+            }
+
+            .templates-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .back-button {
+                width: 45px;
+                height: 45px;
+            }
+        }
+
+        /* Animation d'entrée */
+        .template-card {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .template-card:nth-child(1) { animation-delay: 0.1s; }
+        .template-card:nth-child(2) { animation-delay: 0.2s; }
+        .template-card:nth-child(3) { animation-delay: 0.3s; }
+        .template-card:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Loading animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.8s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .span{
+            height: 30px;
+            width: 100px;
+            padding: 7px 10px 10px;
+            border-radius: 50px;
+            gap: 10px;
+            text-align: center;
+                       background-color: blue;
+        }
+  </style>
+</head>
+<body>
+    <button class="back-button" onclick="window.location.href='acceuil.HTML'" title="Retour">
+        <i class="fas fa-arrow-left"></i>
+    </button>
+
+    <div class="header">
+        <h1> <span class="span">🇨🇲</span> Templates Camerounais</h1>
+        <p>Des solutions web parfaitement adaptées au marché camerounais et aux besoins locaux</p>
+    </div>
+
+    <div class="progress-container">
+        <div class="progress-steps">
+            <div class="step">
+                <div class="step-circle active">
+                    <i class="fas fa-check"></i>
+                </div>
+                <div class="step-label">Choix du secteur</div>
+            </div>
+            
+            <div class="step-connector"></div>
+            
+            <div class="step">
+                <div class="step-circle inactive">2</div>
+                <div class="step-label">Template sélectionné</div>
+            </div>
+        </div>
+    </div>
+
+    <section class="templates-section">
+        <h2 class="section-title">Choisissez Votre Template</h2>
+        <p class="section-subtitle">
+            Chaque template est optimisé pour le marché camerounais avec intégration Mobile Money, 
+            WhatsApp Business et langues locales
+        </p>
+
+            <div class="template-card">
+                <div class="popular-badge">Populaire</div>
+                <div class="template-image restaurant">
+                    <i class="fas fa-utensils"></i>
+                </div>
+                <div class="template-content">
+                    <div class="template-category">Restaurant</div>
+                    <h3>Restaurant & Maquis</h3>
+                    <p>
+                        Menu digital bilingue, commandes WhatsApp, livraison Orange/MTN Money. 
+                        Parfait pour restaurants, maquis, buvettes et vendeurs de rue.
+                    </p>
+                    
+                    <div class="template-stats">
+                        <div class="stat">
+                            <div class="stat-number">250+</div>
+                            <div class="stat-label">Utilisateurs</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">4.8★</div>
+                            <div class="stat-label">Note</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">Gratuit</div>
+                            <div class="stat-label">Prix</div>
+                        </div>
+                    </div>
+                    
+                    <button class="template-button"  onclick="window.location='restaurant.html'">
+                        <span>Utiliser ce template</span>
+                        <i class="fas fa-arrow-right icon"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="template-card">
+                <div class="template-image beauty">
+                    <i class="fas fa-cut"></i>
+                </div>
+                <div class="template-content">
+                    <div class="template-category">Beauté</div>
+                    <h3>Salon de Beauté</h3>
+                    <p>
+                        Réservations en ligne, catalogue services avec prix en FCFA, galerie photos. 
+                        Idéal pour salons, coiffeurs, esthéticiennes et instituts de beauté.
+                    </p>
+                    
+                    <div class="template-stats">
+                        <div class="stat">
+                            <div class="stat-number">180+</div>
+                            <div class="stat-label">Utilisateurs</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">4.6★</div>
+                            <div class="stat-label">Note</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">Gratuit</div>
+                            <div class="stat-label">Prix</div>
+                        </div>
+                    </div>
+                    
+                    <button class="template-button" onclick="window.location.href='beauter.html'">
+                        <span>Utiliser ce template</span>
+                        <i class="fas fa-arrow-right icon"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="template-card">
+                <div class="template-image fashion">
+                    <i class="fas fa-tshirt"></i>
+                </div>
+                <div class="template-content">
+                    <div class="template-category">Mode</div>
+                    <h3>Boutique Mode</h3>
+                    <p>
+                        Catalogue produits avec tailles locales, couleurs, paiement Mobile Money. 
+                        Pour vêtements, accessoires, chaussures et articles de mode.
+                    </p>
+                    
+                    <div class="template-stats">
+                        <div class="stat">
+                            <div class="stat-number">320+</div>
+                            <div class="stat-label">Utilisateurs</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">4.7★</div>
+                            <div class="stat-label">Note</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">Gratuit</div>
+                            <div class="stat-label">Prix</div>
+                        </div>
+                    </div>
+                    
+                    <button class="template-button" onclick="window.location.href='vetement.html'">
+                        <span>Utiliser ce template</span>
+                        <i class="fas fa-arrow-right icon"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="template-card">
+                <div class="template-image electronics">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <div class="template-content">
+                    <div class="template-category">Électronique</div>
+                    <h3>Boutique Électronique</h3>
+                    <p>
+                        Catalogue high-tech, comparateur prix, garanties locales, support technique. 
+                        Parfait pour téléphones, ordinateurs, accessoires électroniques.
+                    </p>
+                    
+                    <div class="template-stats">
+                        <div class="stat">
+                            <div class="stat-number">95+</div>
+                            <div class="stat-label">Utilisateurs</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">4.9★</div>
+                            <div class="stat-label">Note</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">Gratuit</div>
+                            <div class="stat-label">Prix</div>
+                        </div>
+                    </div>
+                    
+                    <button class="template-button" onclick="window.location='electronique.html'">
+                        <span>Utiliser ce template</span>
+                        <i class="fas fa-arrow-right icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function selectTemplate(templateType) {
+            const button = event.target.closest('.template-button');
+            const originalContent = button.innerHTML;
+            
+            button.innerHTML = '<div class="loading"></div> Chargement...';
+            button.disabled = true;
+        }
+    </script>
+</body>
+</html>
