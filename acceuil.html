@@ -38,7 +38,7 @@
             font-weight: bold;
             color: rgb(255, 84, 4);
             position: relative; 
-            left: -10%;
+            left: 2%;
         }
 
         * {
@@ -51,6 +51,8 @@
             color: var(--text-color);
             box-sizing: border-box;
             padding: 0;
+                        overflow-x: hidden;
+
             margin: 0;
             height: 100%;
             width: 100%;
@@ -106,6 +108,9 @@
             flex-direction: column;
             cursor: pointer;
             padding: 5px;
+        }
+        .ceux{
+            position: relative;left: 10%;
         }
 
         .menu-hamburger div {
@@ -462,7 +467,7 @@ margin: 10px;
   flex-wrap: wrap;
   gap: 20px;
   margin: 40px auto;
-  background-color: #f7f2ea52;
+            background: linear-gradient(135deg, rgba(230, 230, 250, 0.3) 0%, rgba(220, 240, 255, 0.2) 100%);
   width: 100%;
   padding: 20px;
 }
@@ -726,8 +731,14 @@ margin: 10px;
             .champ-email {
                 max-width: 100%;
             }
+            .le{
+                display: blo;
+            }
+           
         }
-
+ #ceula{
+                display: none;
+            }
         @media (max-width: 480px) {
             .pied-page {
                 padding: 30px 0 0 0;
@@ -743,6 +754,10 @@ margin: 10px;
 
             .lien-footer {
                 font-size: 15px;
+            }
+            #ceulala{
+                display: none;
+                opacity: 0;
             }
         }
         .h5{
@@ -1031,6 +1046,9 @@ transition: 0.3s ease-in-out;
             font-weight: bold;
             text-align: center;
         }
+        .le{
+            display: none;
+        }
         .envoie:hover{
             transform: scale(1.05);
             background: rgba(0, 0, 255, 0.568);
@@ -1044,7 +1062,6 @@ justify-content: baseline;        }
 
     </style>
 </head>
-{% block content %}
 <div class="container">
 <header>
     <div class="titre">
@@ -1056,7 +1073,7 @@ justify-content: baseline;        }
             </div>
             <blockquote  style="color: blue;" class="entete">
                 <i class="fas fa-envelope" ></i> 
-                <span data-lang-en="Creator Market">Creator market</span>
+                <span id="entete" data-lang-en="Creator Market">Creator market</span>
             </blockquote>
             <div class="ceux" id="ceux">
                 <button id="acceuil" onclick="window.location.href='acceuil.html'" class="acceuil">
@@ -1075,6 +1092,11 @@ justify-content: baseline;        }
                     <i class="fas fa-user"></i> 
                     <span data-lang-en="Dashboard">Dashboard</span>
                 </button>
+                 <div class="le">
+                <button id="connexion"><i class="fas fa-user"></i> Connexion</button>
+                <button id="inscrire" ><i class="fas fa-sign-in-alt"></i> Inscription</button>
+                </div>
+                
             </div>
 
             <div id="categorie" class="categorie">
@@ -1085,19 +1107,39 @@ justify-content: baseline;        }
                 <button id="lemode" onclick="lumiositer()" class="mode" title="Mode sombre">
                     <i class="fas fa-moon"></i>
                 </button>
-                <button class="incrire"><i class="fas fa-user"></i> Connexion</button>
-                <button class="incrire"><i class="fas fa-sign-in-alt"></i> Inscription</button>
+                <div  id="ceulala">
+                <button id="connexion"><i class="fas fa-user"></i> Connexion</button>
+                <button id="inscrire" ><i class="fas fa-sign-in-alt"></i> Inscription</button>
+                </div>
             </div>
             <style>
-                .inscrire{
+                #inscrire{
                     background-color: rgba(0, 0, 255, 0.562)!important;
                     color: white !important;
+                    padding: 10px;
+                    border-radius: 10px;
                     font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu,
                      Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif !important;
-                     font-size: 17px !important;
-                     font-weight: bold !important;
+                     font-size: 15px !important;
+                     font-weight: 500 !important;
                 }
-            </style>
+                 #connexion{
+                    background-color: rgba(0, 0, 255, 0.562)!important;
+                    color: white !important;
+                    padding: 10px;
+                    border-radius: 10px;
+                    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu,
+                     Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif !important;
+                     font-size: 15px !important;
+                     font-weight:  500 !important;
+                }
+                #inscrire :hover,#connexion :hover{
+                    transform: translateY(3px);
+                    transform: rotateX('180deg');
+                    transition: 0.5s;
+                    background-color: rgba(0, 0, 255, 0.534);
+                    
+                }            </style>
         </div>
     </div>
 </header>
@@ -1269,7 +1311,6 @@ justify-content: baseline;        }
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
-
         .reponse {
             font-size: 20px;
             color: #666;
@@ -1830,5 +1871,5 @@ faqs.forEach(faq => {
 </script>
     </script>
     <script src="src/js/panier.js"></script>
-</body><button>Bonjour</button>
+</body>
 </html>
