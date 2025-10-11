@@ -206,12 +206,10 @@ BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 
     }
 
     .logo {
-        background: linear-gradient(135deg, #3b82f6, #2563eb, #1d4ed8);
-        padding: 18px;
         border-radius: 15px;
-        font-size: 30px;
-        height: 60px;
-        width: 60px;
+        font-size: 100px;
+        height: 100px;
+        width: 100px;
         color: white;
         display: flex;
         align-items: center;
@@ -1344,6 +1342,13 @@ align-items: center;
             max-width: 250px;
         }
     }
+    .date{
+        position: relative;right: 0px;
+        text-align: right;
+    }
+    .autre-cote{
+        position: relative;left: 30%;
+    }
 </style>
 
 <body>
@@ -1392,11 +1397,14 @@ align-items: center;
     </header>
 
     <div class="commande">
-        <span id="logo" class="logo">P</span>
-        <span id="nom" class="nom">Maman Julie</span>
-        <div class="autre-coter">
-            <button><i id="notif" class="fas fa-bell"></i></button>
-            <span class="notification-badge">3</span>
+<img src="" id="logo" class="logo" alt="logo de la boutique"> 
+       <span id="nom" class="nom">Maman Julie</span>
+        <div class="date">
+  Créé le : <span id="date_creation"></span>
+</div>
+
+        <div class="autre-cote">
+            <button class="voir"  id="voir"><i class="fas fa-plus"></i> Ajouter un Produit</button>
             <button class="voir" id="voir"><i class="fas fa-eye"></i> Voir ma Boutique</button>
         </div>
     </div>
@@ -1474,6 +1482,7 @@ align-items: center;
             </div>
         </div>
     </div>
+    <script src="liaison.js"></script>
     <script>
         function toggleMenu() {
             const hamburger = document.querySelector('.menu-hamburger');
@@ -1481,6 +1490,16 @@ align-items: center;
             hamburger.classList.toggle('ouvert');
             menu.classList.toggle('menu-ouvert');
         }
+        //function premuim
+        document.getElementById("voir").addEventListener('click',function(){
+window.location.href='ajout_produits.html';
+        });
+       function premium() {
+    const whatsapp = `https://wa.me/237657300644?text=Bonjour, je suis intéressé par votre offre premium !`;
+  window.open(whatsapp, '_blank');}
+document.getElementById("preminum").addEventListener('click',function(){
+premium();
+});
 
     </script>
 </body>

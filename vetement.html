@@ -107,41 +107,21 @@
                             </svg>
                             description de votre salon
                         </label>
-                        <textarea id="services-salon" name="services" placeholder="Coiffure, Manucure, Pédicure, Maquillage..." class="textarea-champ"></textarea>
+                        <textarea id="descriptions-salon" name="services" placeholder="Coiffure, Manucure, Pédicure, Maquillage..." class="textarea-champ"></textarea>
                     </div>
 
                 </div>
                 <div class="conteneur-bouton">
                    
-                    <button class="bouton-soumettre"> <i class="fas fa-plus"></i>   Créer votre Boutique</button>
+                    <button class="bouton-soumettre" id="bouton-soumettre"> <i class="fas fa-plus"></i>   Créer votre Boutique</button>
                 </div>
                 <br>
                  <p class="text-sm text-gray-500 mt-3" style="text-align: center;">
-                        En vous inscrivant, vous acceptez nos conditions d'utilisation
+                        En vous inscrivant, vous acceptez nos <a href="condition.html"> conditions d'utilisation</a>
                     </p>
             </form>
         </div>
     </div>
-    <script>
-        const placeholder=document.getElementById('placeholder-logo');
-     const   image=document.getElementById('fichier-logo');
-     const  appercu=document.getElementById('apercu-logo');
-        document.getElementById('fichier-logo').addEventListener('change',function(e){
-            e.preventDefault();
-            const file=e.target.files[0];
-            if(file && file.type.startsWith('image/')){
-                const reader=new FileReader
-                reader.onload=function(e){
-                    appercu.src=e.target.result;
-                    appercu.classList.remove('hidden');
-                    placeholder.classList.add('hidden');
-
-                };
-                                reader.readAsDataURL(file);
-
-            }
-
-        });
-    </script>
+    <script src="liaison.js"></script>
 </body>
 </html>

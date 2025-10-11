@@ -85,7 +85,7 @@
         }
 
         .conteneur-logo {
-            display: flex;
+            display: contents;
             gap: 2rem;
             align-items: center;
             flex-wrap: wrap;

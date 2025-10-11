@@ -450,13 +450,11 @@ padding: 10px;
             <script src="liaison.js"></script>
 
     <script>
-    // Initialiser pour le formulaire
     initialiserPage('formulaire');
     
-    // Remplacer l'event listener existant
     document.getElementById('crer_boutique').addEventListener('click', function(e) {
         e.preventDefault();
-        crer_boutique(); // Cette fonction est maintenant modifiée dans liaison.js
+        crer_boutique(); 
     });
         conteneur=document.getElementById('notre_div');
         function crer_boutique(){
